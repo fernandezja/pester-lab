@@ -1,0 +1,28 @@
+name: CI Pester tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        shell: pwsh
+        run: ./scripts/Install-Dependencies.ps1
+
+      - name: Run tests with coverage
+        shell: pwsh
+        run: ./scripts/Invoke-Tests.ps1 -CI -CodeCoverage
+
+      - name: Print coverage report
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: Get-Content -Raw ./TestResults/coverage.xml -ErrorAction Stop
