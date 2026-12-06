@@ -3,6 +3,12 @@ name: CI Pester tests
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      print_coverage:
+        description: Print the Cobertura XML report
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,6 +29,6 @@ jobs:
         run: ./scripts/Invoke-Tests.ps1 -CI -CodeCoverage
 
       - name: Print coverage report
-        if: ${{ !cancelled() }}
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.print_coverage }}
         shell: pwsh
         run: Get-Content -Raw ./TestResults/coverage.xml -ErrorAction Stop

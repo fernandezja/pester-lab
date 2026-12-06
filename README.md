@@ -3,6 +3,8 @@ PowerShell and Pester examples, experiments, and practical scenarios for learnin
 
 [Pester](https://pester.dev/) is the ubiquitous test and mock framework for PowerShell
 
+[![CI Pester tests](https://github.com/fernandezja/pester-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/fernandezja/pester-lab/actions/workflows/ci.yml)
+
 ## Objectives
 
 - Learn and practice PowerShell testing
